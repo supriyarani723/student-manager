@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Record Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header>
+        <h1>Student Record Manager</h1>
+        <p>Manage student records with instant feedback.</p>
+      </header>
+
+      <main class="grid">
+        <section class="card span-2">
+          <div class="card-header">
+            <h2>All Students</h2>
+            <button id="refresh-btn" class="ghost">Refresh</button>
+          </div>
+          <div id="students-list" class="list"></div>
+        </section>
+
+        <section class="card">
+          <h2>Add Student</h2>
+          <form id="add-student-form">
+            <label>
+              Name
+              <input type="text" name="name" placeholder="e.g., Rahul" required />
+            </label>
+            <label>
+              Marks
+              <input
+                type="number"
+                name="marks"
+                placeholder="0-100"
+                min="0"
+                max="100"
+                required
+              />
+            </label>
+            <button type="submit">Save Student</button>
+            <p class="status" id="create-status"></p>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Find by ID</h2>
+          <form id="find-student-form">
+            <label>
+              Student ID
+              <input type="number" name="id" placeholder="e.g., 2" min="1" required />
+            </label>
+            <button type="submit">Find Student</button>
+            <div id="search-result" class="search-result"></div>
+          </form>
+        </section>
+      </main>
+
+      <footer>
+        <small>In-memory API endpoints: GET /students, POST /students, GET /students/:id</small>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
